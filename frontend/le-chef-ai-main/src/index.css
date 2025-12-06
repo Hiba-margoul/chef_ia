@@ -1,0 +1,247 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Moroccan-inspired color palette */
+    --background: 40 33% 98%;
+    --foreground: 24 10% 15%;
+
+    --card: 40 30% 97%;
+    --card-foreground: 24 10% 15%;
+
+    --popover: 40 30% 97%;
+    --popover-foreground: 24 10% 15%;
+
+    /* Terracotta - Primary */
+    --primary: 24 70% 44%;
+    --primary-foreground: 40 33% 98%;
+
+    /* Warm Cream - Secondary */
+    --secondary: 40 25% 92%;
+    --secondary-foreground: 24 10% 20%;
+
+    /* Muted tones */
+    --muted: 35 20% 90%;
+    --muted-foreground: 24 10% 45%;
+
+    /* Saffron Yellow - Accent */
+    --accent: 32 90% 65%;
+    --accent-foreground: 24 10% 15%;
+
+    /* Mint Tea Green */
+    --mint: 145 48% 51%;
+    --mint-foreground: 40 33% 98%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 40 33% 98%;
+
+    --border: 35 25% 85%;
+    --input: 35 25% 88%;
+    --ring: 24 70% 44%;
+
+    --radius: 1rem;
+
+    /* Custom shadows */
+    --shadow-warm: 0 4px 20px -2px hsla(24, 70%, 44%, 0.15);
+    --shadow-card: 0 8px 30px -4px hsla(24, 30%, 30%, 0.12);
+    --shadow-float: 0 12px 40px -8px hsla(24, 30%, 30%, 0.2);
+
+    /* Sidebar */
+    --sidebar-background: 40 25% 95%;
+    --sidebar-foreground: 24 10% 20%;
+    --sidebar-primary: 24 70% 44%;
+    --sidebar-primary-foreground: 40 33% 98%;
+    --sidebar-accent: 35 20% 90%;
+    --sidebar-accent-foreground: 24 10% 20%;
+    --sidebar-border: 35 25% 85%;
+    --sidebar-ring: 24 70% 44%;
+  }
+
+  .dark {
+    --background: 24 15% 10%;
+    --foreground: 40 25% 95%;
+
+    --card: 24 15% 13%;
+    --card-foreground: 40 25% 95%;
+
+    --popover: 24 15% 13%;
+    --popover-foreground: 40 25% 95%;
+
+    --primary: 24 70% 50%;
+    --primary-foreground: 24 15% 10%;
+
+    --secondary: 24 15% 18%;
+    --secondary-foreground: 40 25% 95%;
+
+    --muted: 24 15% 20%;
+    --muted-foreground: 40 15% 60%;
+
+    --accent: 32 85% 60%;
+    --accent-foreground: 24 15% 10%;
+
+    --mint: 145 48% 45%;
+    --mint-foreground: 24 15% 10%;
+
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 40 25% 95%;
+
+    --border: 24 15% 22%;
+    --input: 24 15% 22%;
+    --ring: 24 70% 50%;
+
+    --sidebar-background: 24 15% 12%;
+    --sidebar-foreground: 40 25% 95%;
+    --sidebar-primary: 24 70% 50%;
+    --sidebar-primary-foreground: 24 15% 10%;
+    --sidebar-accent: 24 15% 18%;
+    --sidebar-accent-foreground: 40 25% 95%;
+    --sidebar-border: 24 15% 22%;
+    --sidebar-ring: 24 70% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+@layer components {
+  /* Zellige pattern background */
+  .zellige-pattern {
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c05621' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  /* Recipe card markdown styling */
+  .recipe-markdown {
+    @apply text-foreground;
+  }
+
+  .recipe-markdown h1 {
+    @apply text-2xl font-serif font-bold text-primary mb-3 pb-2 border-b-2 border-accent;
+  }
+
+  .recipe-markdown h2 {
+    @apply text-xl font-serif font-semibold text-primary mt-6 mb-3 flex items-center gap-2;
+  }
+
+  .recipe-markdown h2::before {
+    content: '◆';
+    @apply text-accent text-sm;
+  }
+
+  .recipe-markdown h3 {
+    @apply text-lg font-serif font-medium text-primary/90 mt-4 mb-2;
+  }
+
+  .recipe-markdown p {
+    @apply mb-4 leading-relaxed text-foreground/90;
+  }
+
+  .recipe-markdown ul {
+    @apply mb-4 space-y-2;
+  }
+
+  .recipe-markdown ul li {
+    @apply flex items-start gap-3 text-foreground/90;
+  }
+
+  .recipe-markdown ul li::before {
+    content: '●';
+    @apply text-mint text-xs mt-1.5 flex-shrink-0;
+  }
+
+  .recipe-markdown ol {
+    @apply mb-4 space-y-3;
+    counter-reset: step;
+  }
+
+  .recipe-markdown ol li {
+    @apply flex items-start gap-3 text-foreground/90;
+    counter-increment: step;
+  }
+
+  .recipe-markdown ol li::before {
+    content: counter(step);
+    @apply bg-primary text-primary-foreground w-6 h-6 rounded-full flex items-center justify-center text-sm font-medium flex-shrink-0;
+  }
+
+  .recipe-markdown strong {
+    @apply font-semibold text-primary;
+  }
+
+  .recipe-markdown em {
+    @apply italic text-muted-foreground;
+  }
+
+  .recipe-markdown blockquote {
+    @apply border-l-4 border-accent pl-4 py-2 my-4 bg-accent/10 rounded-r-lg italic text-muted-foreground;
+  }
+
+  /* Loading animation */
+  @keyframes simmer {
+    0%, 100% {
+      transform: translateY(0) scale(1);
+    }
+    50% {
+      transform: translateY(-8px) scale(1.05);
+    }
+  }
+
+  .animate-simmer {
+    animation: simmer 1.5s ease-in-out infinite;
+  }
+
+  @keyframes steam {
+    0% {
+      opacity: 0;
+      transform: translateY(0) scaleX(1);
+    }
+    50% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-20px) scaleX(1.5);
+    }
+  }
+
+  .animate-steam {
+    animation: steam 2s ease-out infinite;
+  }
+
+  /* Floating input shadow */
+  .shadow-float {
+    box-shadow: var(--shadow-float);
+  }
+
+  .shadow-warm {
+    box-shadow: var(--shadow-warm);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+}
+
+@layer utilities {
+  .font-serif {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+
+  .font-sans {
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
